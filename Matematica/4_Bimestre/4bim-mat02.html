@@ -234,31 +234,81 @@
     </form>
 </div>
 <script>
-// Gabarito oficial balanceado de forma diversificada (A, B, C, D)
+// Gabarito oficial corrigido (Q6 = "A")
 const gabarito = {
     q1: "B", q2: "C", q3: "C", q4: "B", q5: "A",
     q6: "A", q7: "A", q8: "B", q9: "A", q10: "D"
 };
 
-// Respostas textuais exigidas para o relatório de erros e acertos da planilha Google
+// Respostas textuais resumidas para o relatório de erros da planilha Google
 const respostasTextuais = {
-    q1: "125,6 metros", q2: "1884 cm", q3: "160 cm", q4: "6", q5: "x ≤ -5",
-    q6: "x > 1", q7: "x = 30°", q8: "50°", q9: "x = 25°", q10: "122°"
+    q1: "125,6 metros (C = 3,14 * 40)",
+    q2: "1884 cm (1 volta = 125,6 cm; 15 voltas = 1884 cm)",
+    q3: "160 cm (d = 502,4 / 3,14)",
+    q4: "6 (x < 7 -> maior natural é 6)",
+    q5: "x <= -5 (-4x >= 20 -> inverte o sinal)",
+    q6: "x > 1 (4(x+2) - 3(x-1) > 12 -> x + 11 > 12 -> x > 1)",
+    q7: "x = 30° (4x - 25° = 2x + 35°)",
+    q8: "50° (4x + 10° + x + 20° = 180° -> x = 30° -> menor ângulo = 50°)",
+    q9: "x = 25° (5x - 10° = 3x + 40°)",
+    q10: "122° (7x - 32° = 5x + 12° -> x = 22° -> ângulo = 122°)"
 };
 
-// Explicações pedagógicas detalhadas injetadas pós-correção
+// Explicações passo a passo didáticas para todas as 10 questões
 const resolucoesDetalhadas = {
-    q1: "B) 125,6 metros<br><strong>Resolução:</strong> Aplicamos a fórmula do comprimento da circunferência usando o diâmetro: C = π · d. Substituindo os valores: C = 3,14 · 40 = 125,6 metros.",
-    q2: "C) 1884 cm<br><strong>Resolução:</strong> Primeiro calculamos o comprimento de 1 volta usando o raio (C = 2 · π · r): C = 2 · 3,14 · 20 = 125,6 cm. Como a roda deu 15 voltas completas, multiplicamos por 15: 125,6 · 15 = 1884 cm.",
-    q3: "C) 160 cm<br><strong>Resolução:</strong> Sabemos que C = π · d. Substituindo os dados: 502,4 = 3,14 · d → d = 502,4 ÷ 3,14 = 160 cm.",
-    q4: "B) 6<br><strong>Resolução:</strong> Isolamos a incógnita x: 5x - 2x &lt; 13 + 8 → 3x &lt; 21 → x &lt; 7. Como x deve ser estritamente menor que 7, o maior número natural possível é 6.",
-    q5: "A) x ≤ -5<br><strong>Resolução:</strong> Aplicamos a distributiva: 2x - 8 - 6x ≥ 12 → -4x ≥ 12 + 8 → -4x ≥ 20. Multiplicando toda a inequação por (-1), invertemos o sinal da desigualdade: 4x ≤ -20 → x ≤ -5.",
-    q6: "A) x &gt; 1<br><strong>Resolução:</strong> Tirando o MMC(3, 4) = 12 em toda a inequação: 4(x + 2) - 3(x - 1) &gt; 12 → 4x + 8 - 3x + 3 &gt; 12 → x + 11 &gt; 12 → x &gt; 12 - 11 → x &gt; 1.",
-    q7: "A) x = 30°<br><strong>Resolução:</strong> Ângulos alternos externos formados por retas paralelas são congruentes (iguais): 4x - 25° = 2x + 35° → 4x - 2x = 35° + 25° → 2x = 60° → x = 30°.",
-    q8: "B) 50°<br><strong>Resolução:</strong> Ângulos colaterais externos somam 180°: (4x + 10°) + (x + 20°) = 180° → 5x + 30° = 180° → 5x = 150° → x = 30°. Substituindo x = 30° nos dois ângulos: 4(30) + 10 = 130° e 30 + 20 = 50°. Portanto, o menor ângulo mede 50°.",
-    q9: "A) x = 25°<br><strong>Resolução:</strong> Ângulos correspondentes em retas paralelas são congruentes (iguais): 5x - 10° = 3x + 40° → 5x - 3x = 40° + 10° → 2x = 50° → x = 25°.",
-    q10: "D) 122°<br><strong>Resolução:</strong> Ângulos opostos pelo vértice (O.P.V.) são congruentes: 7x - 32° = 5x + 12° → 7x - 5x = 12° + 32° → 2x = 44° → x = 22°. Para achar a medida do ângulo, substituímos x = 22° na expressão: 7(22°) - 32° = 154° - 32° = 122°."
+    q1: `<strong>B) 125,6 metros</strong><br>
+    <strong>Passo 1:</strong> Lembrar a fórmula do comprimento usando o diâmetro: <code>C = π · d</code>.<br>
+    <strong>Passo 2:</strong> Substituir os valores dados (<code>π = 3,14</code> e <code>d = 40 m</code>): <code>C = 3,14 · 40</code>.<br>
+    <strong>Passo 3:</strong> Multiplicar: <code><strong>125,6 metros</strong></code>.`,
+
+    q2: `<strong>C) 1884 cm</strong><br>
+    <strong>Passo 1:</strong> Calcular o comprimento de 1 volta da roda (<code>C = 2 · π · r</code>): <code>C = 2 · 3,14 · 20 = 125,6 cm</code>.<br>
+    <strong>Passo 2:</strong> Multiplicar o valor de 1 volta pelas 15 voltas dadas: <code>125,6 · 15 = <strong>1884 cm</strong></code>.`,
+
+    q3: `<strong>C) 160 cm</strong><br>
+    <strong>Passo 1:</strong> Usar a fórmula do comprimento em função do diâmetro: <code>C = π · d</code>.<br>
+    <strong>Passo 2:</strong> Substituir <code>C = 502,4</code> e <code>π = 3,14</code>: <code>502,4 = 3,14 · d</code>.<br>
+    <strong>Passo 3:</strong> Isolar o diâmetro dividindo: <code>d = 502,4 ÷ 3,14 = <strong>160 cm</strong></code>.`,
+
+    q4: `<strong>B) 6</strong><br>
+    <strong>Passo 1:</strong> Isolar os termos com <code>x</code> de um lado e os números do outro: <code>5x - 2x &lt; 13 + 8</code>.<br>
+    <strong>Passo 2:</strong> Reduzir os termos: <code>3x &lt; 21</code> → <code>x &lt; 21 ÷ 3</code> → <code>x &lt; 7</code>.<br>
+    <strong>Passo 3:</strong> Como <code>x</code> deve ser estritamente menor que 7 no conjunto dos naturais (ℕ), o maior valor inteiro possível é <strong>6</strong>.`,
+
+    q5: `<strong>A) x ≤ -5</strong><br>
+    <strong>Passo 1:</strong> Aplicar a distributiva ("chuveirinho") nos parênteses: <code>2x - 8 - 6x ≥ 12</code>.<br>
+    <strong>Passo 2:</strong> Juntar os termos semelhantes: <code>-4x - 8 ≥ 12</code> → <code>-4x ≥ 12 + 8</code> → <code>-4x ≥ 20</code>.<br>
+    <strong>Passo 3:</strong> Multiplicar por <code>-1</code> para deixar o <code>x</code> positivo (<strong>atenção:</strong> ao multiplicar por número negativo, o sinal da desigualdade inverte!): <code>4x ≤ -20</code> → <code>x ≤ -20 ÷ 4</code> → <code><strong>x ≤ -5</strong></code>.`,
+
+    q6: `<strong>A) x &gt; 1</strong><br>
+    <strong>Passo 1 (Eliminar denominadores):</strong> O MMC entre 3 e 4 é <strong>12</strong>. Multiplicamos todos os termos por 12 usando parênteses para proteger os numeradores:<br>
+    <code>12 · (x + 2)/3 - 12 · (x - 1)/4 &gt; 12 · 1</code> → <code>4(x + 2) - 3(x - 1) &gt; 12</code>.<br>
+    <strong>Passo 2 (Distributiva):</strong> Atenção ao sinal negativo antes do 3 (menos com menos dá mais):<br>
+    <code>4x + 8 - 3x + 3 &gt; 12</code>.<br>
+    <strong>Passo 3 (Juntar semelhantes e isolar x):</strong> <code>x + 11 &gt; 12</code> → <code>x &gt; 12 - 11</code> → <code><strong>x &gt; 1</strong></code>.`,
+
+    q7: `<strong>A) x = 30°</strong><br>
+    <strong>Passo 1:</strong> Ângulos <strong>alternos externos</strong> entre retas paralelas têm medidas iguais (são congruentes).<br>
+    <strong>Passo 2:</strong> Igualar as duas expressões: <code>4x - 25° = 2x + 35°</code>.<br>
+    <strong>Passo 3:</strong> Resolver a equação: <code>4x - 2x = 35° + 25°</code> → <code>2x = 60°</code> → <code><strong>x = 30°</strong></code>.`,
+
+    q8: `<strong>B) 50°</strong><br>
+    <strong>Passo 1:</strong> Ângulos <strong>colaterais externos</strong> são suplementares (a soma deles é igual a 180°):<br>
+    <code>(4x + 10°) + (x + 20°) = 180°</code>.<br>
+    <strong>Passo 2:</strong> Encontrar o valor de <code>x</code>: <code>5x + 30° = 180°</code> → <code>5x = 150°</code> → <code>x = 30°</code>.<br>
+    <strong>Passo 3:</strong> Substituir <code>x = 30°</code> nos dois ângulos para descobrir o menor: <code>4(30°) + 10° = 130°</code> e <code>30° + 20° = <strong>50°</strong></code>.`,
+
+    q9: `<strong>A) x = 25°</strong><br>
+    <strong>Passo 1:</strong> Ângulos <strong>correspondentes</strong> em retas paralelas possuem a mesma medida (são congruentes).<br>
+    <strong>Passo 2:</strong> Igualar as expressões: <code>5x - 10° = 3x + 40°</code>.<br>
+    <strong>Passo 3:</strong> Resolver a equação: <code>5x - 3x = 40° + 10°</code> → <code>2x = 50°</code> → <code><strong>x = 25°</strong></code>.`,
+
+    q10: `<strong>D) 122°</strong><br>
+    <strong>Passo 1:</strong> Ângulos <strong>opostos pelo vértice (O.P.V.)</strong> têm sempre a mesma medida.<br>
+    <strong>Passo 2:</strong> Descobrir o valor de <code>x</code>: <code>7x - 32° = 5x + 12°</code> → <code>2x = 44°</code> → <code>x = 22°</code>.<br>
+    <strong>Passo 3:</strong> Calcular a medida real do ângulo substituindo <code>x = 22°</code>: <code>7(22°) - 32° = 154° - 32° = <strong>122°</strong></code>.`
 };
+
 function finalizar() {
     let acertos = 0;
     const total = 10;

@@ -234,31 +234,81 @@
     </form>
 </div>
 <script>
-// Gabarito oficial balanceado de forma diversificada (A, B, C, D)
+// Gabarito oficial corrigido (Q6 = "A")
 const gabarito = {
     q1: "C", q2: "B", q3: "A", q4: "C", q5: "A",
     q6: "A", q7: "A", q8: "B", q9: "A", q10: "D"
 };
 
-// Respostas textuais exigidas para o relatório de erros e acertos da planilha Google
+// Respostas textuais resumidas para o relatório de erros da planilha Google
 const respostasTextuais = {
-    q1: "219,8 metros", q2: "1884 cm", q3: "40 cm", q4: "8", q5: "x ≥ -6",
-    q6: "x > 2", q7: "x = 30°", q8: "110°", q9: "x = 25°", q10: "108°"
+    q1: "219,8 metros (C = 2 * 3,14 * 35)",
+    q2: "1884 cm (1 volta = 376,8 cm; 5 voltas = 1884 cm)",
+    q3: "40 cm (r = 251,2 / 6,28)",
+    q4: "8 (x > 7 -> menor natural é 8)",
+    q5: "x >= -6 (-3x <= 18 -> inverte o sinal)",
+    q6: "x > 2 (5(x+4) - 2(x-2) > 30 -> 3x + 24 > 30 -> x > 2)",
+    q7: "x = 30° (4x - 35° = 2x + 25°)",
+    q8: "110° (3x + 20° + 2x + 10° = 180° -> x = 30° -> maior ângulo = 110°)",
+    q9: "x = 25° (5x - 20° = 3x + 30°)",
+    q10: "108° (8x - 36° = 5x + 18° -> x = 18° -> ângulo = 108°)"
 };
 
-// Explicações pedagógicas detalhadas injetadas pós-correção
+// Explicações passo a passo didáticas para todas as 10 questões
 const resolucoesDetalhadas = {
-    q1: "C) 219,8 metros<br><strong>Resolução:</strong> Aplicamos a fórmula do comprimento da circunferência usando o raio: C = 2 · π · r. Substituindo os valores: C = 2 · 3,14 · 35 → C = 70 · 3,14 = 219,8 metros.",
-    q2: "B) 1884 cm<br><strong>Resolução:</strong> Primeiro calculamos o comprimento de 1 volta usando o diâmetro (C = π · d): C = 3,14 · 120 = 376,8 cm. Como a roda deu 5 voltas completas, multiplicamos por 5: 376,8 · 5 = 1884 cm.",
-    q3: "A) 40 cm<br><strong>Resolução:</strong> Sabemos que C = 2 · π · r. Substituindo os dados: 251,2 = 2 · 3,14 · r → 251,2 = 6,28 · r → r = 251,2 ÷ 6,28 = 40 cm.",
-    q4: "C) 8<br><strong>Resolução:</strong> Isolamos a incógnita x: 6x - 3x &gt; 10 + 11 → 3x &gt; 21 → x &gt; 7. Como x deve ser estritamente maior que 7, o menor número natural possível é 8.",
-    q5: "A) x ≥ -6<br><strong>Resolução:</strong> Aplicamos a distributiva: 4x - 12 - 7x ≤ 6 → -3x ≤ 6 + 12 → -3x ≤ 18. Multiplicando toda a inequação por (-1), invertemos o sinal da desigualdade: 3x ≥ -18 → x ≥ -6.",
-    q6: "A) x &gt; 2<br><strong>Resolução:</strong> Tirando o MMC(2, 5) = 10 em toda a inequação: 5(x + 4) - 2(x - 2) &gt; 30 → 5x + 20 - 2x + 4 &gt; 30 → 3x + 24 &gt; 30 → 3x &gt; 30 - 24 → 3x &gt; 6 → x &gt; 2.",
-    q7: "A) x = 30°<br><strong>Resolução:</strong> Ângulos alternos internos formados por retas paralelas são congruentes (iguais): 4x - 35° = 2x + 25° → 4x - 2x = 25° + 35° → 2x = 60° → x = 30°.",
-    q8: "B) 110°<br><strong>Resolução:</strong> Ângulos colaterais internos somam 180°: (3x + 20°) + (2x + 10°) = 180° → 5x + 30° = 180° → 5x = 150° → x = 30°. Substituindo x = 30° nos dois ângulos: 3(30) + 20 = 110° e 2(30) + 10 = 70°. Portanto, o maior ângulo mede 110°.",
-    q9: "A) x = 25°<br><strong>Resolução:</strong> Ângulos correspondentes em retas paralelas são congruentes (iguais): 5x - 20° = 3x + 30° → 5x - 3x = 30° + 20° → 2x = 50° → x = 25°.",
-    q10: "D) 108°<br><strong>Resolução:</strong> Ângulos opostos pelo vértice (O.P.V.) são congruentes: 8x - 36° = 5x + 18° → 8x - 5x = 18° + 36° → 3x = 54° → x = 18°. Para achar a medida do ângulo, substituímos x = 18° na expressão: 8(18°) - 36° = 144° - 36° = 108°."
+    q1: `<strong>C) 219,8 metros</strong><br>
+    <strong>Passo 1:</strong> Lembrar a fórmula do comprimento da circunferência: <code>C = 2 · π · r</code>.<br>
+    <strong>Passo 2:</strong> Substituir os valores dados (<code>π = 3,14</code> e <code>r = 35 m</code>): <code>C = 2 · 3,14 · 35</code>.<br>
+    <strong>Passo 3:</strong> Multiplicar: <code>2 · 35 = 70</code>, e <code>70 · 3,14 = <strong>219,8 metros</strong></code>.`,
+
+    q2: `<strong>B) 1884 cm</strong><br>
+    <strong>Passo 1:</strong> Calcular o comprimento de 1 volta usando o diâmetro (<code>C = π · d</code>): <code>C = 3,14 · 120 = 376,8 cm</code>.<br>
+    <strong>Passo 2:</strong> Multiplicar o valor de 1 volta pelas 5 voltas dadas pela roda: <code>376,8 · 5 = <strong>1884 cm</strong></code>.`,
+
+    q3: `<strong>A) 40 cm</strong><br>
+    <strong>Passo 1:</strong> Usar a fórmula do comprimento: <code>C = 2 · π · r</code>.<br>
+    <strong>Passo 2:</strong> Substituir <code>C = 251,2</code> e <code>π = 3,14</code>: <code>251,2 = 2 · 3,14 · r</code> → <code>251,2 = 6,28 · r</code>.<br>
+    <strong>Passo 3:</strong> Isolar o raio dividindo: <code>r = 251,2 ÷ 6,28 = <strong>40 cm</strong></code>.`,
+
+    q4: `<strong>C) 8</strong><br>
+    <strong>Passo 1:</strong> Isolar os termos com <code>x</code> de um lado e os números do outro: <code>6x - 3x &gt; 10 + 11</code>.<br>
+    <strong>Passo 2:</strong> Reduzir os termos: <code>3x &gt; 21</code> → <code>x &gt; 21 ÷ 3</code> → <code>x &gt; 7</code>.<br>
+    <strong>Passo 3:</strong> Como <code>x</code> deve ser estritamente maior que 7 no conjunto dos naturais (ℕ), o menor valor inteiro possível é <strong>8</strong>.`,
+
+    q5: `<strong>A) x ≥ -6</strong><br>
+    <strong>Passo 1:</strong> Aplicar a distributiva ("chuveirinho") nos parênteses: <code>4x - 12 - 7x ≤ 6</code>.<br>
+    <strong>Passo 2:</strong> Juntar os termos semelhantes: <code>-3x - 12 ≤ 6</code> → <code>-3x ≤ 6 + 12</code> → <code>-3x ≤ 18</code>.<br>
+    <strong>Passo 3:</strong> Multiplicar por <code>-1</code> para deixar o <code>x</code> positivo (<strong>atenção:</strong> ao multiplicar por número negativo, o sinal da desigualdade inverte!): <code>3x ≥ -18</code> → <code>x ≥ -18 ÷ 3</code> → <code><strong>x ≥ -6</strong></code>.`,
+
+    q6: `<strong>A) x &gt; 2</strong><br>
+    <strong>Passo 1 (Eliminar denominadores):</strong> O MMC entre 2 e 5 é <strong>10</strong>. Multiplicamos todos os termos por 10 usando parênteses para proteger os numeradores:<br>
+    <code>10 · (x + 4)/2 - 10 · (x - 2)/5 &gt; 10 · 3</code> → <code>5(x + 4) - 2(x - 2) &gt; 30</code>.<br>
+    <strong>Passo 2 (Distributiva):</strong> Atenção ao sinal negativo antes do 2 (menos com menos dá mais):<br>
+    <code>5x + 20 - 2x + 4 &gt; 30</code>.<br>
+    <strong>Passo 3 (Juntar semelhantes e isolar x):</strong> <code>3x + 24 &gt; 30</code> → <code>3x &gt; 30 - 24</code> → <code>3x &gt; 6</code> → <code>x &gt; 6 ÷ 3</code> → <code><strong>x &gt; 2</strong></code>.`,
+
+    q7: `<strong>A) x = 30°</strong><br>
+    <strong>Passo 1:</strong> Ângulos <strong>alternos internos</strong> entre retas paralelas têm medidas iguais (são congruentes).<br>
+    <strong>Passo 2:</strong> Igualar as duas expressões: <code>4x - 35° = 2x + 25°</code>.<br>
+    <strong>Passo 3:</strong> Resolver a equação: <code>4x - 2x = 25° + 35°</code> → <code>2x = 60°</code> → <code><strong>x = 30°</strong></code>.`,
+
+    q8: `<strong>B) 110°</strong><br>
+    <strong>Passo 1:</strong> Ângulos <strong>colaterais internos</strong> são suplementares (a soma deles é igual a 180°):<br>
+    <code>(3x + 20°) + (2x + 10°) = 180°</code>.<br>
+    <strong>Passo 2:</strong> Encontrar o valor de <code>x</code>: <code>5x + 30° = 180°</code> → <code>5x = 150°</code> → <code>x = 30°</code>.<br>
+    <strong>Passo 3:</strong> Substituir <code>x = 30°</code> nos dois ângulos para descobrir o maior: <code>3(30°) + 20° = <strong>110°</strong></code> e <code>2(30°) + 10° = 70°</code>.`,
+
+    q9: `<strong>A) x = 25°</strong><br>
+    <strong>Passo 1:</strong> Ângulos <strong>correspondentes</strong> em retas paralelas possuem a mesma medida (são congruentes).<br>
+    <strong>Passo 2:</strong> Igualar as expressões: <code>5x - 20° = 3x + 30°</code>.<br>
+    <strong>Passo 3:</strong> Resolver a equação: <code>5x - 3x = 30° + 20°</code> → <code>2x = 50°</code> → <code><strong>x = 25°</strong></code>.`,
+
+    q10: `<strong>D) 108°</strong><br>
+    <strong>Passo 1:</strong> Ângulos <strong>opostos pelo vértice (O.P.V.)</strong> têm sempre a mesma medida.<br>
+    <strong>Passo 2:</strong> Descobrir o valor de <code>x</code>: <code>8x - 36° = 5x + 18°</code> → <code>3x = 54°</code> → <code>x = 18°</code>.<br>
+    <strong>Passo 3:</strong> Calcular a medida real do ângulo substituindo <code>x = 18°</code>: <code>8(18°) - 36° = 144° - 36° = <strong>108°</strong></code>.`
 };
+
 function finalizar() {
     let acertos = 0;
     const total = 10;
