@@ -214,6 +214,68 @@
         <button type="button" onclick="finalizar()">Finalizar Prova</button>
     </form>
 </div>
+<script>
+// Gabarito oficial das 10 questões objetivas
+const gabarito = {
+    q1: "A", q2: "B", q3: "A", q4: "C", q5: "B",
+    q6: "B", q7: "B", q8: "A", q9: "A", q10: "B"
+};
+
+// Respostas textuais resumidas para o relatório de erros da planilha Google
+const respostasTextuais = {
+    q1: "Entradas eram expedições oficiais da Coroa; Bandeiras eram expedições particulares (principalmente paulistas)",
+    q2: "Monções (expedições comerciais fluviais partindo de SP até Cuiabá e Goiás)",
+    q3: "Casas de Fundição (derretiam o ouro, descontavam o quinto de 20% e carimbavam as barras)",
+    q4: "Guerra dos Emboabas (1707-1709, conflito entre bandeirantes paulistas e forasteiros)",
+    q5: "Revolta de Vila Rica (1720) reprimida pelo Conde de Assumar, com execução de Felipe dos Santos",
+    q6: "Combate ao Absolutismo, aos privilégios estamentais e ao Mercantilismo, valorizando razão e liberdade",
+    q7: "Divisão do poder do Estado em três esferas independentes: Executivo, Legislativo e Judiciário",
+    q8: "Derrama (cobrança forçada dos impostos atrasados que motivou a Inconfidência Mineira)",
+    q9: "Proclamar uma república independente em Minas Gerais, criar universidade em Vila Rica e incentivar manufaturas",
+    q10: "Condenação ao degredo (exílio) para a elite e enforcamento de Tiradentes em 1792"
+};
+
+// Explicações passo a passo didáticas para todas as 14 questões (10 objetivas + 4 dissertativas)
+const resolucoesDetalhadas = {
+    q1: `<strong>A) As Entradas eram expedições oficiais organizadas e financiadas pela Coroa Portuguesa, enquanto as Bandeiras eram expedições particulares organizadas principalmente por colonos paulistas.</strong><br>
+    <strong>Explicação:</strong> Enquanto as <em>Entradas</em> seguiam ordens e financiamento oficial do governo português, as <em>Bandeiras</em> eram iniciativas privadas (sobretudo de São Vicente/São Paulo) voltadas ao apresamento de indígenas, busca por metais preciosos e sertanismo de contrato.`,
+
+    q2: `<strong>B) Monções</strong><br>
+    <strong>Explicação:</strong> As <em>Monções</em> eram expedições fluviais que navegavam pelos rios Tietê, Paraná, Pardo e Coxim abastecendo as regiões mineradoras isoladas do Centro-Oeste (Cuiabá e Goiás) com alimentos, ferramentas e escravizados.`,
+
+    q3: `<strong>A) Casas de Fundição</strong><br>
+    <strong>Explicação:</strong> Nas <em>Casas de Fundição</em>, todo ouro em pó era fundido em barras, recebia o selo real (ouro quintado) e tinha 20% retidos automaticamente pela Coroa (imposto do quinto).`,
+
+    q4: `<strong>C) Guerra dos Emboabas</strong><br>
+    <strong>Explicação:</strong> Entre 1707 e 1709, paulistas (descobridores das minas) enfrentaram os <em>emboabas</em> (forasteiros portugueses e de outras capitanias). Após a derrota paulista, muitos bandeirantes seguiram para oeste, descobrindo ouro em Goiás e Mato Grosso.`,
+
+    q5: `<strong>B) O movimento foi violentamente reprimido pelo governador Conde de Assumar, que mandou incendiar casas e executar Felipe dos Santos.</strong><br>
+    <strong>Explicação:</strong> Na <em>Revolta de Vila Rica</em> (1720), o governador Conde de Assumar fingiu negociar, mas atacou de surpresa, queimou o arraial do Ouro Podre e executou sumariamente o líder Felipe dos Santos.`,
+
+    q6: `<strong>B) Combatiam o Absolutismo monárquico, os privilégios da nobreza e do clero e a intervenção estatal do Mercantilismo, valorizando a razão, a liberdade e a igualdade jurídica.</strong><br>
+    <strong>Explicação:</strong> O Iluminismo defendia o uso da razão científica, os direitos naturais do ser humano (vida, liberdade e propriedade) e o fim do Antigo Regime absolutista.`,
+
+    q7: `<strong>B) A divisão do poder do Estado em três esferas independentes e harmônicas: Executivo, Legislativo e Judiciário.</strong><br>
+    <strong>Explicação:</strong> Em <em>O Espírito das Leis</em> (1748), Montesquieu propôs a tripartição dos poderes para que um poder fiscalize e limite o outro, impedindo o abuso de autoridade.`,
+
+    q8: `<strong>A) Derrama</strong><br>
+    <strong>Explicação:</strong> Quando a arrecadação anual não atingia a cota mínima de 100 arrobas (1.500 kg) de ouro, Portugal decretava a <em>Derrama</em>, invadindo casas para confiscar bens dos moradores até completar a meta.`,
+
+    q9: `<strong>A) Proclamar uma república independente em Minas Gerais, criar uma universidade em Vila Rica e estimular a instalação de manufaturas locais.</strong><br>
+    <strong>Explicação:</strong> Influenciados pelo Iluminismo e pela Independência dos EUA, os inconfidentes queriam romper o pacto colonial, criar uma universidade e liberar a produção de manufaturas na capitania.`,
+
+    q10: `<strong>B) Os integrantes da elite foram condenados ao degredo (exílio) na África, enquanto Joaquim José da Silva Xavier (Tiradentes) foi enforcado e esquartejado em 1792.</strong><br>
+    <strong>Explicação:</strong> Por pertencerem a famílias ricas e influentes, os demais réus tiveram a pena de morte comutada em exílio na África; apenas Tiradentes (alferes de origem mais modesta) foi executado em 21 de abril de 1792.`,
+
+    q11: `<strong>Resposta Esperada:</strong> As <strong>Bandeiras</strong> adentraram o interior do continente em busca de indígenas e metais preciosos, ultrapassando a linha do Tratado de Tordesilhas e incorporando vastas áreas ao território brasileiro. Já as <strong>Monções</strong> criaram rotas comerciais fluviais (partindo de São Paulo pelo rio Tietê) que garantiram o transporte de alimentos, ferramentas e mercadorias para abastecer as regiões mineradoras isoladas de Mato Grosso e Goiás.`,
+
+    q12: `<strong>Resposta Esperada:</strong> A descoberta do ouro deslocou o eixo econômico do Nordeste açucareiro para o Sudeste/Centro-Oeste (transferindo a capital de Salvador para o Rio de Janeiro em 1763), promoveu intensa <strong>urbanização</strong> (surgimento de vilas como Vila Rica, Mariana e Sabará), atraiu milhares de imigrantes e gerou uma sociedade mais diversificada e dinâmica (com artesãos, comerciantes, profissionais liberais e maior possibilidade de alforria), embora ainda marcada pela escravidão.`,
+
+    q13: `<strong>Resposta Esperada:</strong> Os filósofos iluministas defendiam: (1) a <strong>limitação do poder absoluto dos reis</strong> e a <strong>divisão dos poderes</strong> (Executivo, Legislativo e Judiciário – Montesquieu); (2) a <strong>igualdade jurídica</strong> de todos perante a lei, abolindo os privilégios de nascimento da nobreza e do clero; (3) as <strong>liberdades individuais</strong> (expressão, imprensa e religião – Voltaire) e a <strong>liberdade econômica</strong> contra o monopólio mercantilista.`,
+
+    q14: `<strong>Resposta Esperada:</strong> Os ideais iluministas chegaram ao Brasil por meio de livros contrabandeados (que burlavam a censura portuguesa) e, principalmente, através dos <strong>estudantes brasileiros</strong> (filhos da elite colonial) que estudavam em universidades europeias, como Coimbra e Montpellier. Ao retornarem a Minas Gerais, inspirados também pela Independência dos EUA, aplicaram esses princípios de liberdade e república para planejar a <strong>Inconfidência Mineira (1789)</strong> contra os impostos abusivos e a Derrama.`
+};
+
 function finalizar() {
     let acertos = 0;
     const totalObjetivas = 10;
